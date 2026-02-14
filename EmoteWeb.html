@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>JUBAYER FF Emote Trigger – BD Server</title>
+    <style>
+        /* --- RESET & DARK THEME (FREE FIRE STYLE) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #0b0e14 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08"><path fill="%23ff9900" d="M20 20 L30 10 L40 20 L30 30 Z M60 50 L70 40 L80 50 L70 60 Z" /></svg>');
+            background-size: 80px 80px, cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        /* --- CARD (GLASSMORPHIC + GAMING) --- */
+        .card {
+            background: #1a1f2b;              /* deep charcoal */
+            max-width: 580px;
+            width: 100%;
+            padding: 28px 22px;
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 25px 40px -8px rgba(0, 0, 0, 0.9), 0 0 0 2px #ff7b1c inset, 0 0 15px #ff7b1c;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+        }
+
+        /* --- TITLE & HEADER --- */
+        .title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffb347, #ff6b0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+            text-shadow: 0 0 8px #ff8800;
+            word-break: break-word;
+        }
+        .sub-title {
+            text-align: center;
+            color: #c1c9d6;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #ff8c42;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .sub-title span {
+            background: #ff7b1c30;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #ffb072;
+            font-weight: 500;
+            font-size: 0.8rem;
+            border: 1px solid #ff7b1c;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-row label {
+            color: #ffd8b0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .input-row label i {
+            color: #ffa44b;
+            font-style: normal;
+            font-size: 1.1rem;
+        }
+        .required-star {
+            color: #ff4f4f;
+            margin-left: 4px;
+            font-size: 1.2rem;
+        }
+
+        .input-row input {
+            background: #0f131c;
+            border: 2px solid #3a3f4e;
+            border-radius: 40px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            color: #f0f3fa;
+            outline: none;
+            transition: 0.2s;
+            font-weight: 400;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.6);
+        }
+
+        .input-row input:focus {
+            border-color: #ff9900;
+            box-shadow: 0 0 12px #ff8800, 0 0 0 1px #ffaa33;
+        }
+
+        .input-row input::placeholder {
+            color: #5e677b;
+            font-weight: 300;
+            font-size: 0.9rem;
+        }
+
+        /* --- BUTTON GROUP --- */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+            justify-content: center;
+        }
+
+        .btn {
+            flex: 1 1 auto;
+            min-width: 170px;
+            background: #232a37;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 14px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #eee;
+            border-bottom: 4px solid #b45f1a;
+            border-left: 1px solid #ff9f4b;
+            border-right: 1px solid #ff9f4b;
+            box-shadow: 0 8px 0 #4a2e0e, 0 10px 20px black;
+            cursor: pointer;
+            transition: 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #4a2e0e, 0 5px 12px black;
+            border-bottom-width: 2px;
+        }
+
+        .btn-primary {
+            background: #ff8300;
+            border-bottom-color: #9f5000;
+            color: #0d0f14;
+            text-shadow: 1px 1px 0 #ffb266;
+            font-weight: 800;
+        }
+
+        .btn-copy {
+            background: #2f3a4b;
+            border-bottom-color: #1a2533;
+            color: #ffcf9a;
+            font-size: 1rem;
+        }
+
+        /* --- LOADER / RESPONSE AREA --- */
+        .response-area {
+            margin-top: 25px;
+            background: #0b1018;
+            border-radius: 30px;
+            padding: 18px;
+            border: 2px solid #ff7b1c;
+            box-shadow: inset 0 0 18px #000000, 0 8px 0 #4f2d0b;
+        }
+
+        .loader {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #ffb469;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 14px;
+        }
+        .loader span {
+            width: 28px;
+            height: 28px;
+            border: 4px solid #ffb469;
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .pretty-json {
+            background: #10141e;
+            padding: 14px 16px;
+            border-radius: 20px;
+            color: #b3ffb3;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-left: 6px solid #ff9900;
+            max-height: 250px;
+            overflow: auto;
+            box-shadow: 0 0 10px #ff7b1c33;
+        }
+
+        .error-message {
+            color: #ff9e7a;
+            background: #2a1a1a;
+            border-left-color: #ff4f4f;
+            font-weight: 500;
+        }
+
+        .info-note {
+            margin: 8px 0 0 0;
+            color: #a9b7d4;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 4px;
+        }
+        .info-note a {
+            color: #ffaa5e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            margin-top: 26px;
+            text-align: center;
+            color: #6e7b98;
+            font-weight: 500;
+            border-top: 1px solid #ff7b1c40;
+            padding-top: 18px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, transparent, #ff7b1c20, transparent);
+        }
+        .footer strong {
+            color: #ffae5e;
+            font-weight: 800;
+            text-shadow: 0 0 5px #ff7b1c;
+        }
+
+        /* --- MOBILE EXTRA LOVE --- */
+        @media (max-width: 480px) {
+            .card { padding: 20px 14px; }
+            .title { font-size: 1.7rem; }
+            .btn { font-size: 1rem; padding: 14px 10px; min-width: 130px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- header -->
+        <div class="title">🔫JUBAYER FF EMOTE TRIGGER</div>
+        <div class="sub-title">
+            <span> BD SERVER</span>
+            <span>⚡ instant</span>
+        </div>
+
+        <!-- main form -->
+        <div class="form-grid">
+            <!-- team code (required) -->
+            <div class="input-row">
+                <label><i>🎮</i> TEAM CODE <span class="required-star">*</span></label>
+                <input type="text" id="teamCode" placeholder="e.g., 6079742" value="6079742">
+            </div>
+            <!-- uid1 required -->
+            <div class="input-row">
+                <label><i>🥇</i> UID 1 <span class="required-star">*</span></label>
+                <input type="text" id="uid1" placeholder="1103196242" value="1103196242">
+            </div>
+            <!-- uid2 optional -->
+            <div class="input-row">
+                <label><i>🥈</i> UID 2 <span style="color:#8592a6;">(optional)</span></label>
+                <input type="text" id="uid2" placeholder="optional">
+            </div>
+            <!-- uid3 optional -->
+            <div class="input-row">
+                <label><i>🥉</i> UID 3 <span style="color:#8592a6;">(optional)</span></label>
+                <input type="text" id="uid3" placeholder="optional">
+            </div>
+            <!-- uid4 optional -->
+            <div class="input-row">
+                <label><i>4️⃣</i> UID 4 <span style="color:#8592a6;">(optional)</span></label>
+                <input type="text" id="uid4" placeholder="optional">
+            </div>
+            <!-- uid5 optional -->
+            <div class="input-row">
+                <label><i>5️⃣</i> UID 5 <span style="color:#8592a6;">(optional)</span></label>
+                <input type="text" id="uid5" placeholder="optional">
+            </div>
+            <!-- emote id required -->
+            <div class="input-row">
+                <label><i>🎯</i> EMOTE ID <span class="required-star">*</span></label>
+                <input type="text" id="emoteId" placeholder="909000075" value="909000075">
+            </div>
+        </div>
+
+        <!-- action buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="triggerBtn">🔥 TRIGGER EMOTE</button>
+            <button class="btn btn-copy" id="copyUrlBtn">📋 COPY API URL</button>
+        </div>
+
+        <!-- response display area + loader inside -->
+        <div class="response-area" id="responseArea">
+            <!-- loader (hidden by default) -->
+            <div id="loader" style="display: none;" class="loader">
+                <span></span> TRIGGERING...
+            </div>
+            <!-- json / message output -->
+            <pre id="apiResponse" class="pretty-json" style="min-height: 70px;">⚡ Waiting for trigger ...</pre>
+        </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // --- DOM elements ---
+            const teamCodeInput = document.getElementById('teamCode');
+            const uid1Input = document.getElementById('uid1');
+            const uid2Input = document.getElementById('uid2');
+            const uid3Input = document.getElementById('uid3');
+            const uid4Input = document.getElementById('uid4');
+            const uid5Input = document.getElementById('uid5');
+            const emoteIdInput = document.getElementById('emoteId');
+
+            const triggerBtn = document.getElementById('triggerBtn');
+            const copyUrlBtn = document.getElementById('copyUrlBtn');
+            const loaderDiv = document.getElementById('loader');
+            const apiResponsePre = document.getElementById('apiResponse');
+
+            // Base URL (constant)
+            const BASE_URL = 'https://emote-api-sndb.onrender.com';
+
+            // --- helper: build full URL with current input values ---
+            function buildApiUrl() {
+                // read values (trim whitespace)
+                const teamCode = teamCodeInput.value.trim();
+                const uid1 = uid1Input.value.trim();
+                const uid2 = uid2Input.value.trim();
+                const uid3 = uid3Input.value.trim();
+                const uid4 = uid4Input.value.trim();
+                const uid5 = uid5Input.value.trim();
+                const emoteId = emoteIdInput.value.trim();
+
+                // start with required params
+                const params = new URLSearchParams();
+                if (teamCode) params.append('tc', teamCode);
+                if (uid1) params.append('uid1', uid1);
+                if (emoteId) params.append('emote_id', emoteId);
+
+                // optional uids (append only if not empty)
+                if (uid2) params.append('uid2', uid2);
+                if (uid3) params.append('uid3', uid3);
+                if (uid4) params.append('uid4', uid4);
+                if (uid5) params.append('uid5', uid5);
+
+                return `${BASE_URL}/join?${params.toString()}`;
+            }
+
+            // --- validate required fields ---
+            function validateRequired() {
+                const teamCode = teamCodeInput.value.trim();
+                const uid1 = uid1Input.value.trim();
+                const emoteId = emoteIdInput.value.trim();
+
+                if (!teamCode) {
+                    apiResponsePre.innerHTML = '❌ ERROR: Team Code is required.';
+                    apiResponsePre.classList.add('error-message');
+                    return false;
+                }
+                if (!uid1) {
+                    apiResponsePre.innerHTML = '❌ ERROR: UID 1 is required.';
+                    apiResponsePre.classList.add('error-message');
+                    return false;
+                }
+                if (!emoteId) {
+                    apiResponsePre.innerHTML = '❌ ERROR: Emote ID is required.';
+                    apiResponsePre.classList.add('error-message');
+                    return false;
+                }
+                return true;
+            }
+
+            // --- show loader, hide previous response text (but keep pre) ---
+            function setLoading(isLoading) {
+                if (isLoading) {
+                    loaderDiv.style.display = 'flex';
+                    apiResponsePre.style.display = 'none';   // hide pre while loading
+                } else {
+                    loaderDiv.style.display = 'none';
+                    apiResponsePre.style.display = 'block';  // show pre again
+                }
+            }
+
+            // --- pretty print JSON (or raw text if not valid) ---
+            function formatResponse(data, isError = false) {
+                if (isError) {
+                    return `❌ ${data}`;
+                }
+                try {
+                    // if it's already an object (from fetch json), pretty stringify
+                    if (typeof data === 'object') {
+                        return JSON.stringify(data, null, 2);
+                    }
+                    // attempt to parse as json, then pretty
+                    const parsed = JSON.parse(data);
+                    return JSON.stringify(parsed, null, 2);
+                } catch (e) {
+                    // if not json, return as string (but escape html?)
+                    return String(data);
+                }
+            }
+
+            // --- main trigger function ---
+            async function triggerEmote() {
+                // remove error style
+                apiResponsePre.classList.remove('error-message');
+
+                // validate required -> shows error if missing
+                if (!validateRequired()) {
+                    return;
+                }
+
+                const url = buildApiUrl();
+
+                // start loading
+                setLoading(true);
+                apiResponsePre.innerHTML = ''; // clear old
+
+                try {
+                    const response = await fetch(url);
+                    
+                    // try to get json, fallback to text
+                    let responseData;
+                    const contentType = response.headers.get('content-type') || '';
+                    if (contentType.includes('application/json')) {
+                        responseData = await response.json();
+                    } else {
+                        responseData = await response.text();
+                    }
+
+                    // stop loading
+                    setLoading(false);
+
+                    // format output
+                    if (!response.ok) {
+                        // http error (4xx, 5xx)
+                        const errorBody = typeof responseData === 'object' ? JSON.stringify(responseData) : responseData;
+                        apiResponsePre.innerHTML = formatResponse(`HTTP ${response.status}: ${errorBody}`, true);
+                        apiResponsePre.classList.add('error-message');
+                    } else {
+                        // success: pretty print
+                        apiResponsePre.innerHTML = formatResponse(responseData, false);
+                        apiResponsePre.classList.remove('error-message');
+                    }
+                } catch (error) {
+                    // network or other fetch error
+                    setLoading(false);
+                    apiResponsePre.innerHTML = formatResponse(`Network / fetch error: ${error.message}`, true);
+                    apiResponsePre.classList.add('error-message');
+                }
+            }
+
+            // --- copy API URL (built from current fields) to clipboard ---
+            function copyApiUrl() {
+                // build url even if validation fails – but we copy whatever is built
+                const url = buildApiUrl();
+                // if no required? we still copy – but mention maybe.
+                if (!navigator.clipboard) {
+                    alert('Clipboard not supported, select and copy manually:\n' + url);
+                    return;
+                }
+                navigator.clipboard.writeText(url).then(() => {
+                    // temporary visual feedback (change button text)
+                    const originalText = copyUrlBtn.innerText;
+                    copyUrlBtn.innerText = '✅ COPIED!';
+                    setTimeout(() => {
+                        copyUrlBtn.innerText = originalText;
+                    }, 1500);
+                }).catch(err => {
+                    alert('Failed to copy: ' + err);
+                });
+            }
+
+            // --- wire event listeners ---
+            triggerBtn.addEventListener('click', (e) => {
+                e.preventDefault(); // avoid any weird form stuff
+                triggerEmote();
+            });
+
+            copyUrlBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                copyApiUrl();
+            });
+
+            // optional: live demo fill example (if fields empty, but we already set default values)
+            // keep default example values for UX (already set in HTML value attributes)
+
+            // set initial pretty message
+            apiResponsePre.innerHTML = '⚡ Ready. Click "TRIGGER EMOTE" to call API.';
+        })();
+    </script>
+</body>
+</html>
